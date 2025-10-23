@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{%block title %} Головна сторінка {% endblock %}
+
+{% block content %}
+
+<h1 class = "text-center">Логіка Готел</h1>
+<div class="room-list">
+
+{% for room in rooms %}
+    <div class="card" style="width: 18rem;">
+
+    {% if room.image %}
+        <img src="{{room.image.url}}" class="card-img-top">
+    {% endif %}
+
+  <div class="card-body">
+    <h5 class="card-title">{{room.title}}</h5>
+    <p class="card-text">{{room.price}} $</p>
+    <p class="card-text">mista: {{room.capacity}}</p>
+    <a href="#" class="btn btn-primary my-btn" >Детальніше</a>
+  </div>
+</div>
+
+{% endfor %}
+
+<div class="room-list"></div>
+
+{% endblock %}
